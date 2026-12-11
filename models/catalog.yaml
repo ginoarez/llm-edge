@@ -179,3 +179,31 @@ models:
     quant: Q4_K_M
     quality_score: 91
     notes: "Distilled from DeepSeek-V4-Pro; math/STEM; 9B."
+
+  - id: qwen3.5-4b-turbo4
+    family: qwen
+    params_b: 4.0
+    active_b: 4.0
+    min_vram_gb: 4
+    quant: 4bit-trellis
+    quality_score: 83
+    notes: "3.6 GB; bundled drafters; 369 tok/s on M5 Max, 1176 on H100."
+
+  - id: qwen3.8-27b-lmq
+    family: qwen
+    params_b: 27.0
+    active_b: 27.0
+    min_vram_gb: 8
+    quant: 2.1bit
+    quality_score: 90
+    notes: "7.2 GB; beats UD-IQ2_XXS on math/HumanEval/MMLU."
+
+  - id: inkling-2-mini-3.9
+    family: inkling
+    params_b: 26.4
+    active_b: 5.4
+    min_vram_gb: 5
+    quant: 1.18bit
+    quality_score: 80
+    notes: "3.9 GB MoE; disk-streaming split; runs on 8 GB devices."
+

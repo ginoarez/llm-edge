@@ -82,6 +82,21 @@ Key findings:
 
 **Implication**: cheaper long-context inference without model changes.
 
+### 2.14 LookAtMyQuant (KL-guided quantization compiler)
+
+Compresses a model by measuring the KL damage of each stored piece and assigning a code per piece under a global size budget.
+
+Key techniques:
+- **KL-guided mixed precision**: per-tensor/row sensitivity from KL divergence vs teacher; allocate bits where damage is highest. Gemma 4 E2B: 12x lower KL than Q4_K_M at the same size.
+- **Trellis / row codes**: hashed block-vector trellis (4 KB SRAM), row trellis, per-row-group Fisher outlier allocation.
+- **Randomized Hadamard transform**: block-128 rotation before 4-bit quantization (Turbo4).
+- **Post-quantization distillation**: re-quantize each layer once, distill on the model's own math solutions.
+- **Disk-streaming splits**: hot experts resident, cold streamed; router modes stock/balanced/fast.
+- **Bit-exact speculative decoding**: DSpark drafters, EAGLE-2 adaptive trees, 32-token suffix copy, native 3-bit MTP.
+- **Execution-based eval**: HumanEval strict execution, exact-answer math, KL, GPQA, long-context recall.
+
+**Implication**: the quality lever is not a single quant level but per-piece allocation measured against the teacher. This is the missing piece for "large-model quality in a small file".
+
 ### 2.13 Edge0 (streaming MoE, latent MoE, trained routing prediction)
 
 Edge0 runs 145B/120B latent-MoE models on consumer hardware with SSD streaming and trained routing prediction.
