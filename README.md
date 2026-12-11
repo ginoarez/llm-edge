@@ -83,6 +83,24 @@ ollama run qwen3:1.7b
 python benchmark.py --model qwen3:1.7b --runs 5
 ```
 
+### 4.1.1 Cap memory on an existing model
+
+Long-context GGUFs default to a huge context (often `262144`). The KV cache
+then spills to system RAM and most layers run on CPU. Cap the context and pin
+the layers to the GPU:
+
+```powershell
+python limit_model.py `
+  --from-model "hf.co/mradermacher/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic-GGUF:Q4_K_M" `
+  --name deepseek-v4-4b:8k --num-ctx 8192 --build
+
+ollama run deepseek-v4-4b:8k
+ollama ps   # expect: 100% GPU, CONTEXT 8192
+```
+
+`--num-gpu` defaults to full offload when the model fits; pass a lower value
+only if you deliberately want a GPU/CPU split.
+
 ### 4.2 Advanced path (llama.cpp + speculative decoding)
 
 Download the target and draft GGUFs, then:
@@ -228,6 +246,8 @@ llm-edge/
 ├── benchmark.py
 ├── benchmark_matrix.py
 ├── quality_eval.py
+├── limit_model.py               # Build a memory-limited Ollama model
+├── Modelfile.deepseek4b         # Example: 8k context, all layers on GPU
 ├── matrix.yaml
 ├── config.yaml
 ├── conftest.py

@@ -1,0 +1,12 @@
+FROM hf.co/mradermacher/DeepSeek-V4-Pro-Qwen3.5-4B-UNCENSORED-heretic-GGUF:Q4_K_M
+
+# Cap context so the KV cache fits in VRAM instead of spilling to system RAM.
+PARAMETER num_ctx 8192
+# Force every layer onto the GPU (the default 262144-context KV cache was
+# pushing 62% of the layers to CPU, leaving the GPU idle).
+PARAMETER num_gpu 99
+PARAMETER num_thread 6
+PARAMETER repeat_penalty 1
+PARAMETER temperature 0.7
+PARAMETER top_k 20
+PARAMETER top_p 0.8
